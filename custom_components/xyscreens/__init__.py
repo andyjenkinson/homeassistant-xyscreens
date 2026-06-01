@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Any
 
 import serialx as serial
-import serialx.serial_asyncio as serial_asyncio
+import serialx as serial_asyncio
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
