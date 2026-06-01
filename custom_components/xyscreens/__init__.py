@@ -4,8 +4,8 @@ import logging
 from pathlib import Path
 from typing import Any
 
-import serial
-import serial_asyncio_fast as serial_asyncio
+import serialx as serial
+import serialx.serial_asyncio as serial_asyncio
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant, callback
@@ -59,7 +59,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     # Test if we can connect to the device.
     try:
         await test_serial_port(serial_port)
-    except serial.SerialException as ex:
+    except (OSError, serial.SerialException, TimeoutError) as ex:
         raise ConfigEntryNotReady(
             f"Unable to connect to device {serial_port}: {ex}"
         ) from ex

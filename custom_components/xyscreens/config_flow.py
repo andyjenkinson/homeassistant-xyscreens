@@ -5,7 +5,9 @@ import os
 from pathlib import Path
 from typing import Any
 
-import serial.tools.list_ports
+import serialx
+import serialx as serial
+import serialx.tools.list_ports as list_ports
 import voluptuous as vol
 from homeassistant.config_entries import (
     ConfigEntry,
@@ -69,7 +71,7 @@ class XYScreensConfigFlow(ConfigFlow, domain=DOMAIN):
             if not errors:
                 return self.async_create_entry(title=title, data=data, options=options)
 
-        ports = await self.hass.async_add_executor_job(serial.tools.list_ports.comports)
+        ports = await self.hass.async_add_executor_job(list_ports.comports)
         list_of_ports = {}
         for port in ports:
             list_of_ports[port.device] = (
@@ -192,7 +194,7 @@ class XYScreensConfigFlow(ConfigFlow, domain=DOMAIN):
             # Test if we can connect to the device.
             try:
                 await test_serial_port(serial_port)
-            except serial.SerialException:
+            except (OSError, serialx.SerialException, TimeoutError):
                 errors["base"] = "cannot_connect"
 
         # Return title, data and options

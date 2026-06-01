@@ -13,7 +13,8 @@
   	"xyscreens"
   ],
   "requirements": [
-    "xyscreens==1.0.1"
+    "xyscreens @ git+https://github.com/andyjenkinson/xyscreens.py@main",
+    "serialx"
   ],
   "version": "1.0.3"
 }
